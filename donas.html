@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donas del Mundo - Donas</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="historia.html">Historia</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="donas.html">Donas</a></li>
+          <li><a href="pedidos.html">Pedidos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Nuestras Donas del Mundo</h1>
+      
+      <!-- selector desplegable para acceder a página específica de cada dona -->
+      <section id="selector-donas">
+        <label for="pais-dona-select">Selecciona una dona:</label>
+        <select id="pais-dona-select">
+          <option value="">-- Elige una dona --</option>
+          <option value="dona_mexico.html">México</option>
+          <option value="dona_francia.html">Francia</option>
+          <option value="dona_italia.html">Italia</option>
+          <option value="dona_alemania.html">Alemania</option>
+          <option value="dona_usa.html">Estados Unidos</option>
+        </select>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
