@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donas del Mundo - Historia</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="historia.html">Historia</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="donas.html">Donas</a></li>
+          <li><a href="pedidos.html">Pedidos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div id="carrusel-fondo">
+      <img src="mexicofoto.jpg" alt="Dona México" class="carrusel-img">
+      <img src="franciafoto.jpg" alt="Dona Francia" class="carrusel-img">
+      <img src="italiafoto.jpg" alt="Dona Italia" class="carrusel-img">
+      <img src="alemaniafoto.jpg" alt="Dona Alemania" class="carrusel-img">
+      <img src="usafoto.jpg" alt="Dona Estados Unidos" class="carrusel-img">
+    </div>
+
+    <main>
+      <h1>Historias de Donas del Mundo</h1>
+      
+      <section id="historias-container">
+        <div id="selector-historias">
+          <label for="pais-select">Selecciona un país:</label>
+          <select id="pais-select">
+            <option value="">-- Elige un país --</option>
+            <option value="mexico">México</option>
+            <option value="francia">Francia</option>
+            <option value="italia">Italia</option>
+            <option value="alemania">Alemania</option>
+            <option value="usa">Estados Unidos</option>
+          </select>
+        </div>
+
+        <div id="historia-contenido">
+          <div id="mexico" class="historia-item">
+            <h2>La Dona Churro - México</h2>
+            <p>La dona churro mexicana tiene sus raíces en la cocina colonial española. Los churros fueron traídos por los conquistadores y se adaptaron a los ingredientes locales. Con el tiempo, los mexicanos comenzaron a rellenarlos de dulce de leche, chocolate y otros sabores tradicionales. Hoy en día, es un postre popular en ferias y festivales, acompañado con café o chocolate caliente.</p>
+          </div>
+
+          <div id="francia" class="historia-item">
+            <h2>La Dona Crème Brûlée - Francia</h2>
+            <p>La dona Crème Brûlée es una interpretación gourmet francesa de un postre clásico. Inspirada en el famoso postre de caramelo crujiente y crema suave, los panaderos franceses crearon una dona que captura la esencia de la elegancia y sofisticación parisina. Con su glaseado caramelizado y relleno de crema de vainilla, es el postre ideal para los amantes de los sabores refinados.</p>
+          </div>
+
+          <div id="italia" class="historia-item">
+            <h2>La Dona Tiramisú - Italia</h2>
+            <p>La dona Tiramisú rinde homenaje al icónico postre italiano. El Tiramisú, cuyo nombre significa "llévame hacia arriba", combina capas de bizcocho remojado en café y mascarpone cremoso. Los italianos adaptaron esta combinación a la forma de dona, manteniendo sus sabores auténticos: café fuerte y chocolate amargo. Es un testamento a la pasión italiana por los postres sofisticados.</p>
+          </div>
+
+          <div id="alemania" class="historia-item">
+            <h2>La Dona Schwarzwälder - Alemania</h2>
+            <p>La Schwarzwälder, o Selva Negra, es una región alemana conocida por su famosa torta. Los panaderos alemanes llevaron esta tradición culinaria a las donas, creando una versión que combina bizcocho de chocolate, cerezas confitadas y crema. Es un reflejo del cuidado y precisión típico de la artesanía alemana, donde cada detalle importa en la creación de algo verdaderamente especial.</p>
+          </div>
+
+          <div id="usa" class="historia-item">
+            <h2>La Dona Boston Cream - Estados Unidos</h2>
+            <p>La dona Boston Cream es un clásico americano que hunde sus raíces en el famoso postre de Boston. Esta delicadeza combina un bizcocho esponjoso relleno de crema de vainilla y cubierto con un glaseado de chocolate oscuro. Creada a principios del siglo XX en el Hotel Parker House de Boston, se ha convertido en un ícono de la repostería estadounidense, representando la innovación y el lujo de la cocina americana.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

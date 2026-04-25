@@ -1,0 +1,902 @@
+/* ==================== VARIABLES Y RESET ==================== */
+:root {
+  --primary-color: #FF6B6B;
+  --secondary-color: #4ECDC4;
+  --accent-color: #FFE66D;
+  --dark-color: #2D3436;
+  --light-color: #F7F7F7;
+  --white: #FFFFFF;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--dark-color);
+  background-color: var(--light-color);
+  line-height: 1.6;
+}
+
+
+/* ==================== HEADER Y NAVEGACIÓN ==================== */
+header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+nav > ul > li {
+  position: relative;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: var(--transition);
+  display: block;
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--accent-color);
+  transition: var(--transition);
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ==================== DROPDOWN ==================== */
+#lista-paises {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--white);
+  border-radius: 10px;
+  box-shadow: var(--shadow-hover);
+  min-width: 200px;
+  overflow: hidden;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+#lista-paises li {
+  list-style: none;
+}
+
+#lista-paises a {
+  color: var(--dark-color);
+  padding: 1rem 1.5rem;
+  transition: var(--transition);
+  display: block;
+}
+
+#lista-paises a:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding-left: 2rem;
+}
+
+/* ==================== MAIN Y SECCIONES ==================== */
+main {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  color: var(--dark-color);
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+h1::before {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  border-radius: 10px;
+}
+
+/* ==================== GALERÍA ==================== */
+#galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+figure {
+  background-color: var(--white);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  cursor: pointer;
+  transform-origin: center;
+}
+
+figure:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-hover);
+}
+
+figure img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+figure:hover img {
+  filter: brightness(1.1) saturate(1.2);
+  transform: scale(1.05);
+}
+
+figcaption {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--dark-color);
+}
+
+/* ==================== DETALLES DE DONAS ==================== */
+.dona-container {
+  text-align: center;
+  margin: 2rem auto;
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  max-width: 800px;
+}
+
+.dona-container .dona-img {
+  max-width: 90%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: var(--shadow-hover);
+}
+
+.dona-container p {
+  margin-top: 1.5rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.dona-additional {
+  margin-top: 1rem;
+  font-style: italic;
+  color: var(--dark-color);
+}
+
+/* ==================== FOOTER (si existe) ==================== */
+footer {
+  background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 2rem;
+  margin-top: 4rem;
+}
+
+footer p {
+  margin: 0.5rem 0;
+}
+
+/* ==================== CARRUSEL DE FONDO ANIMADO ==================== */
+#carrusel-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--light-color);
+}
+
+.carrusel-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: carruselSlide 40s linear infinite;
+}
+
+.carrusel-img:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.carrusel-img:nth-child(2) {
+  animation-delay: -8s;
+}
+
+.carrusel-img:nth-child(3) {
+  animation-delay: -16s;
+}
+
+.carrusel-img:nth-child(4) {
+  animation-delay: -24s;
+}
+
+.carrusel-img:nth-child(5) {
+  animation-delay: -32s;
+}
+
+@keyframes carruselSlide {
+  0% {
+    opacity: 0;
+  }
+  12.5% {
+    opacity: 0.6;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ==================== CARRUSEL HORIZONTAL INDEX ==================== */
+#carrusel-index {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  max-width: 800px;
+  margin: 2rem auto;
+  overflow: hidden;
+}
+
+#carrusel-index .carrusel-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: slideRight 30s linear infinite;
+}
+
+#carrusel-index .carrusel-img:nth-child(1) { animation-delay: 0s; }
+#carrusel-index .carrusel-img:nth-child(2) { animation-delay: -6s; }
+#carrusel-index .carrusel-img:nth-child(3) { animation-delay: -12s; }
+#carrusel-index .carrusel-img:nth-child(4) { animation-delay: -18s; }
+#carrusel-index .carrusel-img:nth-child(5) { animation-delay: -24s; }
+
+@keyframes slideRight {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  30% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* ==================== PEDIDOS / FORMULARIO ==================== */
+#pedidos-form {
+  max-width: 600px;
+  margin: 2rem auto;
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-hover);
+}
+
+#pedidos-form h2 {
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+#pedidos-form label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+#pedidos-form input[type="text"],
+#pedidos-form input[type="email"],
+#pedidos-form input[type="tel"],
+#pedidos-form textarea,
+#pedidos-form select {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.25rem;
+  border: 2px solid var(--primary-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+#pedidos-form input[type="submit"] {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: var(--white);
+  border: none;
+  padding: 0.85rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: block;
+  margin: 1.5rem auto 0 auto;
+}
+
+#pedidos-form input[type="submit"]:hover {
+  opacity: 0.9;
+}
+
+/* ==================== SELECTOR DE HISTORIAS ==================== */
+#historias-container {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: var(--shadow-hover);
+  position: relative;
+  z-index: 10;
+  margin-top: 4rem;
+}
+
+#selector-historias {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+#selector-historias label {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--dark-color);
+}
+
+#pais-select {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--dark-color);
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+  min-width: 250px;
+}
+
+/* estilos para el selector de donas en donas.html */
+#selector-donas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+#selector-donas label {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--dark-color);
+}
+
+#pais-dona-select {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--dark-color);
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+  min-width: 250px;
+}
+
+#pais-select:hover {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+}
+
+#pais-select:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 15px rgba(78, 205, 196, 0.5);
+}
+
+/* ==================== CONTENIDO DE HISTORIAS ==================== */
+#historia-contenido {
+  min-height: 300px;
+}
+
+.historia-item {
+  display: none;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.historia-item.active {
+  display: block;
+}
+
+.historia-item h2 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.historia-item p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--dark-color);
+  text-align: justify;
+  border-left: 5px solid var(--secondary-color);
+  padding-left: 1.5rem;
+}
+
+/* ==================== PÁGINA DE CONTACTO ==================== */
+#contacto-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-hover);
+  margin-top: 3rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#contacto-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+#contacto-info h2 {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+#contacto-info h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  border-radius: 5px;
+}
+
+#ubicacion {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.05), rgba(78, 205, 196, 0.05));
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--primary-color);
+}
+
+#ubicacion h3,
+#redes-sociales h3 {
+  font-size: 1.2rem;
+  color: var(--dark-color);
+  margin-bottom: 1rem;
+}
+
+#ubicacion iframe {
+  margin-bottom: 1rem;
+}
+
+/* ==================== REDES SOCIALES ==================== */
+#redes-sociales {
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.05), rgba(255, 230, 109, 0.05));
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--secondary-color);
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.social-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+  color: var(--white);
+  font-weight: bold;
+}
+
+.social-btn:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: var(--shadow-hover);
+}
+
+.social-btn.facebook {
+  background: linear-gradient(135deg, #1877F2, #0A66C2);
+}
+
+.social-btn.instagram {
+  background: linear-gradient(135deg, #E4405F, #F77737);
+}
+
+.social-btn.twitter {
+  background: linear-gradient(135deg, #1DA1F2, #1a8cd8);
+}
+
+.social-btn.whatsapp {
+  background: linear-gradient(135deg, #25D366, #1da851);
+}
+
+.social-btn.tiktok {
+  background: linear-gradient(135deg, #000000, #25f4ee);
+}
+
+/* ==================== PÁGINA DE DONAS - GALERÍA INTERACTIVA ==================== */
+#galeria-donas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.dona-card {
+  background-color: var(--white);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  cursor: pointer;
+  transform-origin: center;
+}
+
+.dona-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: var(--shadow-hover);
+}
+
+.dona-imagen {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.dona-card:hover .dona-imagen {
+  filter: brightness(1.1) saturate(1.2);
+  transform: scale(1.1);
+}
+
+.dona-nombre {
+  padding: 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--dark-color);
+  line-height: 1.5;
+}
+
+.dona-pais {
+  font-size: 0.9rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  display: block;
+}
+
+/* ==================== ANIMACIONES ADICIONALES ==================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+figure {
+  animation: fadeIn 0.6s ease-out;
+}
+
+figure:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+figure:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+figure:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+figure:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* ==================== SCROLLBAR PERSONALIZADO ==================== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--secondary-color), var(--primary-color));
+}
+
+/* ==================== RESPONSIVO ==================== */
+@media (max-width: 768px) {
+  nav ul {
+    gap: 1rem;
+  }
+
+  nav a {
+    font-size: 0.95rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  #galeria {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  figure img {
+    height: 200px;
+  }
+
+  figcaption {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+
+  #historias-container {
+    padding: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  #selector-historias {
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  #selector-historias label {
+    font-size: 1rem;
+  }
+
+  #pais-select {
+    min-width: 200px;
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .historia-item h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .historia-item p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  #contacto-container {
+    gap: 2rem;
+    padding: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  #contacto-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  #ubicacion,
+  #redes-sociales {
+    padding: 1rem;
+  }
+
+  .social-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+
+  .social-links {
+    gap: 0.75rem;
+  }
+
+  #galeria-donas {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .dona-imagen {
+    height: 250px;
+  }
+
+  .dona-nombre {
+    padding: 1rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h1::before {
+    bottom: -10px;
+    width: 60px;
+    height: 3px;
+  }
+
+  #galeria {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  figure img {
+    height: 200px;
+  }
+
+  #pais-select {
+    width: 100%;
+    min-width: auto;
+    padding: 0.6rem 1rem;
+  }
+
+  .historia-item h2 {
+    font-size: 1.3rem;
+  }
+
+  .historia-item p {
+    font-size: 0.95rem;
+  }
+
+  #contacto-container {
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+  #contacto-info h2 {
+    font-size: 1.3rem;
+  }
+
+  #ubicacion iframe {
+    height: 250px !important;
+  }
+
+  .social-btn {
+    width: 45px;
+    height: 45px;
+    font-size: 1rem;
+  }
+
+  #galeria-donas {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .dona-imagen {
+    height: 200px;
+  }
+
+  .dona-nombre {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+}
